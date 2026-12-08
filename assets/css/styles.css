@@ -335,26 +335,17 @@ img {
        de transparencia los funden con el fondo, en lugar de un corte seco. */
     -webkit-mask-image:
         linear-gradient(to right, transparent 0%, #000 24%, #000 78%, transparent 100%),
-        linear-gradient(to top, transparent 0%, #000 16%);
+        linear-gradient(to top, transparent 0%, #000 30%);
     -webkit-mask-composite: source-in;
     mask-image:
         linear-gradient(to right, transparent 0%, #000 24%, #000 78%, transparent 100%),
-        linear-gradient(to top, transparent 0%, #000 16%);
+        linear-gradient(to top, transparent 0%, #000 30%);
     mask-composite: intersect;
     /* La foto toma la luz de la noche: un poco más oscura y con menos
-       color, así no compite con el nombre ni con el fondo. */
+       color, así no compite con el nombre ni con el fondo. El filtro se
+       aplica solo a la persona; una capa encima se vería como un
+       rectángulo sobre el fondo. */
     filter: brightness(0.78) contrast(1.05) saturate(0.55);
-}
-
-/* Encima de la foto: la base se funde con la noche y arriba a la
-   derecha cae un reflejo azul suave, como la luz de la ciudad. */
-.capa-persona::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(to top, rgba(4, 5, 11, 0.7), transparent 45%),
-        radial-gradient(ellipse at 80% 20%, rgba(91, 157, 255, 0.18), transparent 60%);
 }
 
 /* ---------- Vidrio: el panel que usan todas las secciones ---------- */
