@@ -341,6 +341,20 @@ img {
         linear-gradient(to right, transparent 0%, #000 24%, #000 78%, transparent 100%),
         linear-gradient(to top, transparent 0%, #000 16%);
     mask-composite: intersect;
+    /* La foto toma la luz de la noche: un poco más oscura y con menos
+       color, así no compite con el nombre ni con el fondo. */
+    filter: brightness(0.78) contrast(1.05) saturate(0.55);
+}
+
+/* Encima de la foto: la base se funde con la noche y arriba a la
+   derecha cae un reflejo azul suave, como la luz de la ciudad. */
+.capa-persona::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, rgba(4, 5, 11, 0.7), transparent 45%),
+        radial-gradient(ellipse at 80% 20%, rgba(91, 157, 255, 0.18), transparent 60%);
 }
 
 /* ---------- Vidrio: el panel que usan todas las secciones ---------- */
@@ -540,7 +554,64 @@ img {
 }
 
 .modulo {
+    display: grid;
+    gap: 18px;
+    align-content: start;
+    padding: 14px 14px 24px;
     box-shadow: inset 2px 0 0 var(--color), var(--brillo);
+}
+
+.modulo > div {
+    padding-inline: 10px;
+}
+
+/* Miniatura del módulo: una captura dentro de un marco que imita la
+   ventana del navegador. Es un link a la demo, pero se oculta a los
+   lectores de pantalla porque el "Ver demo" de abajo ya lleva ahí. */
+.ventana {
+    display: block;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--borde-claro);
+    background: #0A0C18;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.ventana:hover {
+    border-color: color-mix(in srgb, var(--color) 55%, transparent);
+    transform: translateY(-2px);
+}
+
+.ventana-barra {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid var(--borde);
+}
+
+.ventana-barra i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.ventana-barra span {
+    margin-left: 8px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 11px;
+    color: var(--texto-tenue);
+}
+
+.ventana img {
+    width: 100%;
+    height: auto;
 }
 
 .modulo-nebula { --color: var(--nebula); }
@@ -783,7 +854,12 @@ img {
         scroll-behavior: auto;
     }
 
-    .boton {
+    .boton,
+    .ventana {
         transition: none;
+    }
+
+    .ventana:hover {
+        transform: none;
     }
 }
