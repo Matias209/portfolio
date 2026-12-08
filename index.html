@@ -12,18 +12,16 @@
 
     <title>Matías Samuel Díaz | Tecnología, automatización y CX</title>
 
-    <!-- Dos fuentes de Google Fonts. Si no cargan, el navegador usa una fuente del sistema. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-    >
+    <!-- La tipografía (Geist, la misma de OrbitCX) se carga desde styles.css -->
+    <link rel="preload" href="assets/images/fondo-ciudad.jpg" as="image">
 
     <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 
 <body>
+
+    <!-- Imagen de fondo del inicio: una ciudad de noche vista desde un avión -->
+    <div class="fondo" aria-hidden="true"></div>
 
     <a class="saltar" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
 
@@ -97,28 +95,8 @@
                 </div>
             </div>
 
-            <!-- Escena en dos capas, de atrás hacia adelante:
-                 1) los cuatro planetas de OrbitCX en órbita (cada uno lleva a su módulo),
-                 2) mi foto, recortada, por delante de todo. -->
+            <!-- Mi foto, recortada, apoyada sobre las luces de la ciudad -->
             <div class="escena" id="escena">
-
-                <div class="capa capa-orbitas" role="group" aria-label="Los cuatro módulos de OrbitCX en órbita" data-en-aria-label="The four OrbitCX modules in orbit">
-                    <div class="orbita">
-                        <div class="anillo anillo-1">
-                            <a class="planeta planeta-nebula" href="#nebula" aria-label="Nebula, base de conocimiento" data-en-aria-label="Nebula, knowledge base"></a>
-                        </div>
-                        <div class="anillo anillo-2">
-                            <a class="planeta planeta-comet" href="#comet" aria-label="Comet, helpdesk de tickets" data-en-aria-label="Comet, ticket helpdesk"></a>
-                        </div>
-                        <div class="anillo anillo-3">
-                            <a class="planeta planeta-mission" href="#mission-control" aria-label="Mission Control, panel de supervisión" data-en-aria-label="Mission Control, supervision dashboard"></a>
-                        </div>
-                        <div class="anillo anillo-4">
-                            <a class="planeta planeta-constellation" href="#constellation" aria-label="Constellation, puntaje de agentes" data-en-aria-label="Constellation, agent scoring"></a>
-                        </div>
-                    </div>
-                </div>
-
                 <div class="capa capa-persona">
                     <img
                         src="assets/images/matias-recorte.webp"
@@ -143,7 +121,7 @@
                     automatizaciones para procesos de customer experience, posventa y soporte.
                 </p>
 
-                <dl class="habilidades">
+                <dl class="habilidades panel">
                     <div>
                         <dt data-en="Automation and RPA">Automatización y RPA</dt>
                         <dd>Python, Selenium, UiPath, Automation Anywhere, Power Automate, n8n, Make, Zapier, Google Apps Script</dd>
@@ -176,7 +154,7 @@
 
                 <li>
                     <p class="periodo" data-en="2025 – Present">2025 – Actualidad</p>
-                    <div>
+                    <div class="panel">
                         <h3 data-en="Contact Center Coordinator &amp; CRM Admin">Coordinador Contact Center &amp; CRM admin</h3>
                         <p class="empresa">Grupo Fiancar</p>
                         <p class="contexto" data-en="Automotive group: Chevrolet Montevideo, official Fiat representative and importer of Geely, JAC and Lynk &amp; Co.">Grupo automotor: Chevrolet Montevideo, representante oficial de Fiat e importador de Geely, JAC y Lynk &amp; Co.</p>
@@ -192,7 +170,7 @@
 
                 <li>
                     <p class="periodo">2022 – 2025</p>
-                    <div>
+                    <div class="panel">
                         <h3>Solutions Architect</h3>
                         <p class="empresa">Zenital</p>
                         <ul>
@@ -206,7 +184,7 @@
 
                 <li>
                     <p class="periodo">2021 – 2022</p>
-                    <div>
+                    <div class="panel">
                         <h3 data-en="RPA Process Analyst / Team Lead">Analista de Procesos RPA / Líder de Equipo</h3>
                         <p class="empresa">Crowe</p>
                         <ul>
@@ -220,7 +198,7 @@
 
                 <li>
                     <p class="periodo">2017 – 2021</p>
-                    <div>
+                    <div class="panel">
                         <h3>Team Leader, Service Desk</h3>
                         <p class="empresa">Ricoh LATAM</p>
                         <ul>
@@ -258,8 +236,7 @@
 
             <ul class="modulos">
 
-                <li class="modulo modulo-nebula" id="nebula">
-                    <span class="modulo-planeta" aria-hidden="true"></span>
+                <li class="modulo modulo-nebula panel" id="nebula">
                     <div>
                         <h3>Nebula</h3>
                         <p class="modulo-fase" data-en="Know">Conocer</p>
@@ -271,8 +248,7 @@
                     </div>
                 </li>
 
-                <li class="modulo modulo-comet" id="comet">
-                    <span class="modulo-planeta" aria-hidden="true"></span>
+                <li class="modulo modulo-comet panel" id="comet">
                     <div>
                         <h3>Comet</h3>
                         <p class="modulo-fase" data-en="Serve">Atender</p>
@@ -284,8 +260,7 @@
                     </div>
                 </li>
 
-                <li class="modulo modulo-mission" id="mission-control">
-                    <span class="modulo-planeta" aria-hidden="true"></span>
+                <li class="modulo modulo-mission panel" id="mission-control">
                     <div>
                         <h3>Mission Control</h3>
                         <p class="modulo-fase" data-en="Operate">Operar</p>
@@ -297,8 +272,7 @@
                     </div>
                 </li>
 
-                <li class="modulo modulo-constellation" id="constellation">
-                    <span class="modulo-planeta" aria-hidden="true"></span>
+                <li class="modulo modulo-constellation panel" id="constellation">
                     <div>
                         <h3>Constellation</h3>
                         <p class="modulo-fase" data-en="Improve">Mejorar</p>
@@ -319,12 +293,12 @@
             </p>
 
             <p>
-                <a class="enlace-destacado" href="https://matias209.github.io/orbitcx-ui/" target="_blank" rel="noopener noreferrer" data-en="See the shared design system">
-                    Ver el sistema de diseño compartido
+                <a class="boton boton-principal" href="https://matias209.github.io/orbitcx-ui/" target="_blank" rel="noopener noreferrer" data-en="See the OrbitCX overview">
+                    Ver la portada de OrbitCX
                 </a>
             </p>
 
-            <div class="tambien">
+            <div class="tambien panel">
                 <h3 data-en="I also built">También construí</h3>
                 <h4>AI-LAB_DET</h4>
                 <p data-en="Python tool to automate reconnaissance and analysis tasks for authorized web security testing, organized in modules (reconnaissance, vulnerability scanning and active testing) with authorization controls on the targets.">
@@ -338,21 +312,23 @@
         <!-- BITÁCORA DE VUELO -->
         <section class="seccion contenedor" id="bitacora">
             <h2 data-en="Flight log">Bitácora de vuelo</h2>
+            <div class="panel bitacora">
             <p class="bloque-texto" data-en="This is my learning log: I record here what I study and practice. I keep learning all the time, and this is how I keep it visible.">
                 Es mi bitácora de aprendizaje: acá voy registrando lo que estudio y practico.
                 Sigo aprendiendo todo el tiempo, y esta es la forma de dejarlo a la vista.
             </p>
             <p>
-                <a class="enlace-destacado" href="https://matias209.github.io/-bitacora-de-aprendizaje/" target="_blank" rel="noopener noreferrer" data-en="Open the log">
+                <a class="boton" href="https://matias209.github.io/-bitacora-de-aprendizaje/" target="_blank" rel="noopener noreferrer" data-en="Open the log">
                     Abrir la bitácora
                 </a>
             </p>
+            </div>
         </section>
 
         <!-- OTROS PROYECTOS (la sección de Certificaciones se suma más adelante) -->
         <section class="seccion contenedor" id="otros-proyectos">
             <h2 data-en="Other projects">Otros proyectos</h2>
-            <article class="proyecto-otro">
+            <article class="proyecto-otro panel panel-solido">
                 <h3>Black Box</h3>
                 <p class="proyecto-sub" data-en="Desktop password manager for Windows · Electron, SQLite · Code available on request">
                     Gestor de contraseñas de escritorio para Windows · Electron, SQLite · Código disponible a pedido
@@ -387,6 +363,7 @@
         <!-- CONTACTO -->
         <section class="seccion contenedor" id="contacto">
             <h2 data-en="Contact">Contacto</h2>
+            <div class="panel">
             <p class="bloque-texto" data-en="Montevideo, Uruguay. Available for remote work.">Montevideo, Uruguay. Disponible para trabajo remoto.</p>
 
             <ul class="contacto">
@@ -399,13 +376,14 @@
                     <a href="https://github.com/matias209" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </li>
             </ul>
+            </div>
         </section>
 
     </main>
 
     <footer class="pie">
         <div class="contenedor">
-            <p>Matías Samuel Díaz · Montevideo, Uruguay</p>
+            <p>Matías Samuel Díaz, Montevideo, Uruguay. Imagen de fondo generada con IA.</p>
         </div>
     </footer>
 

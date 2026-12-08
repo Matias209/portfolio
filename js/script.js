@@ -1,5 +1,5 @@
 // Tres interacciones: el menú en el celular, el cambio de idioma y la profundidad del inicio.
-// Todo lo demás (las órbitas, los links) funciona solo con HTML y CSS.
+// Todo lo demás (el fondo, el vidrio, los links) funciona solo con HTML y CSS.
 
 const botonMenu = document.getElementById("boton-menu");
 const menu = document.getElementById("menu");
@@ -109,8 +109,8 @@ try {
 
 // ---------- Profundidad en el inicio ----------
 // Mide dónde está el mouse dentro de la pantalla y se lo pasa al CSS
-// como dos números entre -1 y 1. El CSS decide cuánto mueve cada capa.
-// En celular no hay mouse, así que ahí queda solo la animación lenta.
+// como dos números entre -1 y 1. El CSS decide cuánto se mueve la foto.
+// En celular no hay mouse, así que ahí la foto queda quieta.
 
 const escena = document.getElementById("escena");
 const quiereMenosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");

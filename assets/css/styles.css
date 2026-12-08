@@ -1,28 +1,53 @@
 /* ==========================================================
    Portfolio de Matías Samuel Díaz
-   Negro profundo y grises. Los colores de los planetas de OrbitCX viven solo en esa sección.
-   Un solo movimiento en toda la página: las órbitas del inicio.
+   ----------------------------------------------------------
+   La misma estética que OrbitCX: fondo azul noche, paneles de
+   vidrio que dejan ver lo que hay detrás y una sola tipografía
+   (Geist). La diferencia es la imagen: acá es una ciudad de
+   noche vista desde un avión; en OrbitCX, la Tierra desde órbita.
+
+   Orden: variables, base, fondo, cabecera, inicio, vidrio,
+   secciones (Sobre mí, Experiencia, OrbitCX, Bitácora, Otros
+   proyectos, Contacto), celular y movimiento reducido.
    ========================================================== */
+
+/* Geist, la misma letra de OrbitCX. Si no carga, se usa la del sistema. */
+@font-face {
+    font-family: "Geist";
+    src: url("https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
 
 /* ---------- Variables (los colores y medidas, en un solo lugar) ---------- */
 :root {
-    --vacio: #050505;
-    --superficie: #0e0e0e;
-    --linea: #262626;
-    --texto: #f2f2f2;
-    --texto-suave: #9c9c9c;
+    --vacio: #04050B;
+    --texto: #E8EAF4;
+    --texto-suave: #9BA1B9;
+    --texto-tenue: #646B86;
+    --linea: rgba(255, 255, 255, 0.07);
+    --borde: rgba(255, 255, 255, 0.06);
+    --borde-claro: rgba(255, 255, 255, 0.12);
 
-    /* Los planetas de OrbitCX: se usan como identidad, no como decoración */
-    --nebula: #a78bfa;
-    --comet: #fb923c;
-    --mission: #38bdf8;
-    --constellation: #facc15;
+    /* Vidrio: semitransparente y con desenfoque de lo que hay detrás */
+    --vidrio: rgba(14, 17, 32, 0.38);
+    --vidrio-solido: rgba(10, 12, 24, 0.66);
+    --desenfoque: blur(18px) saturate(140%);
+    --brillo: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 
-    --fuente-titulos: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-    --fuente-texto: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --acento: #5B9DFF;
+
+    /* Los colores de los módulos de OrbitCX (los mismos de la suite) */
+    --nebula: #9B8CFF;
+    --comet: #F4A94E;
+    --mission: #5B9DFF;
+    --constellation: #3CCFB6;
+
+    --fuente: "Geist", "Segoe UI", system-ui, sans-serif;
 
     --ancho: 1080px;
     --alto-cabecera: 64px;
+    --radio: 16px;
 }
 
 /* ---------- Base ---------- */
@@ -39,10 +64,11 @@ html {
 }
 
 body {
+    position: relative;
     margin: 0;
     background: var(--vacio);
     color: var(--texto);
-    font-family: var(--fuente-texto);
+    font-family: var(--fuente);
     font-size: 1.0625rem;
     line-height: 1.65;
 }
@@ -52,9 +78,9 @@ h2,
 h3,
 h4 {
     margin: 0;
-    font-family: var(--fuente-titulos);
+    font-weight: 400;
     line-height: 1.1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
 }
 
 p {
@@ -72,7 +98,7 @@ img {
 
 /* Foco visible para quien navega con teclado */
 :focus-visible {
-    outline: 3px solid var(--texto);
+    outline: 2px solid var(--acento);
     outline-offset: 3px;
     border-radius: 4px;
 }
@@ -96,14 +122,34 @@ img {
     top: 12px;
 }
 
+/* ---------- Fondo: la ciudad de noche ----------
+   Ocupa el alto de la primera pantalla y se funde con el azul
+   noche hacia abajo. Arriba a la izquierda se oscurece un poco
+   más, porque ahí va el nombre. */
+.fondo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: -1;
+    height: min(100vh, 900px);
+    min-height: 640px;
+    pointer-events: none;
+    background:
+        linear-gradient(to bottom, transparent 55%, var(--vacio) 100%),
+        linear-gradient(to right, rgba(4, 5, 11, 0.55), transparent 60%),
+        url("../images/fondo-ciudad.jpg") center 75% / cover no-repeat;
+}
+
 /* ---------- Cabecera ---------- */
 .cabecera {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(5, 5, 5, 0.88);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--linea);
+    background: rgba(4, 5, 11, 0.45);
+    backdrop-filter: var(--desenfoque);
+    -webkit-backdrop-filter: var(--desenfoque);
+    border-bottom: 1px solid var(--borde);
 }
 
 .barra {
@@ -114,9 +160,9 @@ img {
 }
 
 .marca {
-    font-family: var(--fuente-titulos);
-    font-weight: 700;
+    font-weight: 500;
     font-size: 1.05rem;
+    letter-spacing: -0.01em;
     text-decoration: none;
 }
 
@@ -131,29 +177,11 @@ img {
 .menu a {
     color: var(--texto-suave);
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: 0.93rem;
 }
 
 .menu a:hover {
     color: var(--texto);
-}
-
-/* Botón para cambiar de idioma (EN / ES) */
-.boton-idioma {
-    padding: 5px 12px;
-    background: transparent;
-    color: var(--texto);
-    border: 1px solid var(--linea);
-    border-radius: 999px;
-    font: inherit;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: border-color 0.2s;
-}
-
-.boton-idioma:hover {
-    border-color: var(--texto-suave);
 }
 
 .menu li {
@@ -161,45 +189,66 @@ img {
     align-items: center;
 }
 
+/* Botón para cambiar de idioma (EN / ES) */
+.boton-idioma,
+.boton-menu {
+    padding: 5px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--texto);
+    border: 1px solid var(--borde-claro);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.boton-idioma:hover,
+.boton-menu:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
 .boton-menu {
     display: none;
     padding: 8px 14px;
-    background: transparent;
-    color: var(--texto);
-    border: 1px solid var(--linea);
-    border-radius: 8px;
-    font: inherit;
     font-size: 0.95rem;
-    cursor: pointer;
 }
 
 /* ---------- Inicio ---------- */
 .inicio {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
-    align-items: center;
+    align-items: end;
     gap: 48px;
-    padding-block: 72px 88px;
+    min-height: calc(min(100vh, 900px) - var(--alto-cabecera));
+    padding-top: 72px;
+}
+
+.inicio-texto {
+    align-self: center;
+    padding-bottom: 48px;
 }
 
 .inicio h1 {
-    font-size: clamp(2.6rem, 6.4vw, 4.6rem);
-    font-weight: 800;
+    font-size: clamp(2.8rem, 6.6vw, 5rem);
+    font-weight: 300;
+    letter-spacing: -0.045em;
+    line-height: 1;
 }
 
 /* La línea de áreas es parte del diseño: tipografía grande, no etiquetas */
 .lema {
-    margin: 20px 0 24px;
-    font-family: var(--fuente-titulos);
-    font-size: clamp(1.25rem, 2.6vw, 1.7rem);
-    font-weight: 500;
+    margin: 22px 0 24px;
+    font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+    font-weight: 400;
     line-height: 1.35;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
 }
 
 .lema .sep {
     margin-inline: 0.25em;
-    color: var(--texto-suave);
+    color: var(--texto-tenue);
 }
 
 .inicio-frase {
@@ -210,50 +259,56 @@ img {
 .botones {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     margin-top: 28px;
 }
 
+/* Botones de vidrio, como en OrbitCX */
 .boton {
-    display: inline-block;
-    padding: 11px 20px;
-    border: 1px solid var(--linea);
-    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1px solid var(--borde-claro);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: var(--desenfoque);
+    -webkit-backdrop-filter: var(--desenfoque);
     color: var(--texto);
     text-decoration: none;
+    font-size: 0.95rem;
     font-weight: 500;
     transition: border-color 0.2s, background 0.2s;
 }
 
 .boton:hover {
-    border-color: var(--texto-suave);
-    background: var(--superficie);
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
 }
 
+/* El principal lleva un tinte azul, sin bloques de color saturado */
 .boton-principal {
-    background: var(--texto);
-    border-color: var(--texto);
-    color: var(--vacio);
+    background: rgba(91, 157, 255, 0.14);
+    border-color: rgba(91, 157, 255, 0.34);
+    color: #DCE8FF;
+    box-shadow: var(--brillo);
 }
 
 .boton-principal:hover {
-    background: #ffffff;
-    border-color: #ffffff;
+    background: rgba(91, 157, 255, 0.22);
+    border-color: rgba(91, 157, 255, 0.5);
 }
 
-/* ---------- Órbitas (lo memorable de la página) ---------- */
-/* La escena apila dos capas. El JS solo cambia --mx y --my (de -1 a 1)
-   según dónde está el mouse; cada capa se mueve un poco distinto y así
-   se siente la profundidad. */
+/* La foto, apoyada sobre las luces de la ciudad. El JS solo cambia
+   --mx y --my (de -1 a 1) según dónde está el mouse, y la foto se
+   mueve apenas: se siente profundidad sin distraer. */
 .escena {
     --mx: 0;
     --my: 0;
     position: relative;
-    width: min(100%, 460px);
+    width: min(100%, 440px);
     aspect-ratio: 4 / 5;
     margin-inline: auto;
-    /* Recorta solo por abajo; arriba y a los costados la cabeza y las órbitas pueden salirse */
-    clip-path: inset(-25% -15% 0 -15%);
 }
 
 .capa {
@@ -262,112 +317,67 @@ img {
     will-change: transform;
 }
 
-.capa-orbitas {
-    transform: translate(calc(var(--mx) * 12px), calc(var(--my) * 8px));
-}
-
-/* Capa de adelante: la persona. Se mueve más que el resto */
 .capa-persona {
-    /* La capa cubre toda la escena: sin esto, tapa los planetas y no se pueden clicar */
     pointer-events: none;
-    transform: translate(calc(var(--mx) * 20px), calc(var(--my) * 4px));
+    transform: translate(calc(var(--mx) * 12px), calc(var(--my) * 4px));
 }
 
 .capa-persona img {
     position: absolute;
     left: 50%;
-    bottom: -8px;
+    bottom: 0;
     height: 100%;
     width: auto;
     max-width: none;
     transform: translateX(-50%);
-    /* La persona no bloquea los clics sobre los planetas que quedan detrás */
-    pointer-events: none;
-    /* Los codos quedan cortados por el borde de la foto original. Este degradado de
-       transparencia los va difuminando hacia los costados, en lugar de un corte seco.
-       La cara (en el centro) no se toca. */
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 24%, #000 78%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 24%, #000 78%, transparent 100%);
+    /* Los costados y la base de la foto original quedan cortados. Estos degradados
+       de transparencia los funden con el fondo, en lugar de un corte seco. */
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 24%, #000 78%, transparent 100%),
+        linear-gradient(to top, transparent 0%, #000 16%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 24%, #000 78%, transparent 100%),
+        linear-gradient(to top, transparent 0%, #000 16%);
+    mask-composite: intersect;
 }
 
-/* Las órbitas se centran a la altura del pecho y son más grandes que la persona */
-.orbita {
-    position: absolute;
-    left: -8%;
-    top: 14%;
-    width: 116%;
-    aspect-ratio: 1;
+/* ---------- Vidrio: el panel que usan todas las secciones ---------- */
+.panel {
+    padding: 28px 30px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--vidrio);
+    backdrop-filter: var(--desenfoque);
+    -webkit-backdrop-filter: var(--desenfoque);
+    box-shadow: var(--brillo);
 }
 
-/* Cada anillo es un círculo que gira; el planeta queda pegado arriba */
-.anillo {
-    --inicio: 0deg;
-    position: absolute;
-    border: 1px solid var(--linea);
-    border-radius: 50%;
-    transform: rotate(var(--inicio));
-    animation: girar var(--duracion) linear infinite;
-    /* Los anillos son círculos que se superponen: no deben recibir el mouse, solo los planetas */
-    pointer-events: none;
+/* Más opaco para los textos largos, así se leen bien */
+.panel-solido {
+    background: var(--vidrio-solido);
 }
-
-.anillo-1 { inset: 22%; --duracion: 40s; --inicio: 20deg; }
-.anillo-2 { inset: 14%; --duracion: 62s; --inicio: 130deg; }
-.anillo-3 { inset: 6%;  --duracion: 84s; --inicio: 250deg; }
-.anillo-4 { inset: 0;   --duracion: 110s; --inicio: 330deg; }
-
-@keyframes girar {
-    to {
-        transform: rotate(calc(var(--inicio) + 360deg));
-    }
-}
-
-/* Si la persona apunta o enfoca un planeta, la órbita se frena para poder clicar */
-.orbita:hover .anillo,
-.orbita:focus-within .anillo {
-    animation-play-state: paused;
-}
-
-.planeta {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: var(--tamano, 22px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    pointer-events: auto;
-    background: var(--color);
-    box-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
-}
-
-.planeta:hover {
-    filter: brightness(1.2);
-}
-
-.planeta-nebula { --color: #e6e6e6; --tamano: 16px; }
-.planeta-comet { --color: #bdbdbd; --tamano: 12px; }
-.planeta-mission { --color: #f5f5f5; --tamano: 20px; }
-.planeta-constellation { --color: #8f8f8f; --tamano: 14px; }
 
 /* ---------- Secciones ---------- */
 .seccion {
-    padding-block: 72px;
-    border-top: 1px solid var(--linea);
+    padding-block: 80px 0;
 }
 
 .seccion h2 {
-    margin-bottom: 32px;
-    font-size: clamp(1.9rem, 4vw, 2.6rem);
-    font-weight: 700;
+    margin-bottom: 28px;
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    letter-spacing: -0.035em;
 }
 
 .bloque-texto {
     max-width: 62ch;
+    color: var(--texto-suave);
 }
 
 .enlace-destacado {
-    font-weight: 600;
+    font-weight: 500;
+    color: #DCE8FF;
+    text-decoration-color: rgba(91, 157, 255, 0.5);
     text-underline-offset: 4px;
 }
 
@@ -375,11 +385,14 @@ img {
 .sobre-mi {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 48px;
+    gap: 40px;
+    align-items: start;
 }
 
 .sobre-mi > p {
     max-width: 58ch;
+    font-size: 1.15rem;
+    line-height: 1.7;
 }
 
 .habilidades {
@@ -391,103 +404,118 @@ img {
     border-top: 1px solid var(--linea);
 }
 
+.habilidades div:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
 .habilidades div:last-child {
-    border-bottom: 1px solid var(--linea);
+    padding-bottom: 0;
 }
 
 .habilidades dt {
-    font-family: var(--fuente-titulos);
-    font-weight: 600;
-    font-size: 1.05rem;
+    font-weight: 500;
+    font-size: 1rem;
 }
 
 .habilidades dd {
     margin: 4px 0 0;
     color: var(--texto-suave);
-    font-size: 0.97rem;
+    font-size: 0.95rem;
 }
 
 /* ---------- Experiencia: línea de tiempo (sí es una secuencia) ---------- */
 .linea-tiempo {
+    display: grid;
+    gap: 16px;
     margin: 0;
-    padding: 0;
+    padding: 0 0 0 28px;
     list-style: none;
+    border-left: 1px solid var(--linea);
 }
 
 .linea-tiempo > li {
     position: relative;
     display: grid;
-    grid-template-columns: 170px 1fr;
-    gap: 32px;
-    padding: 0 0 48px 28px;
-    border-left: 1px solid var(--linea);
+    grid-template-columns: 150px 1fr;
+    gap: 28px;
 }
 
-.linea-tiempo > li:last-child {
-    padding-bottom: 0;
-}
-
-/* El punto de cada etapa */
+/* El punto de cada etapa, sobre la línea */
 .linea-tiempo > li::before {
     content: "";
     position: absolute;
-    left: -6px;
-    top: 7px;
-    width: 11px;
-    height: 11px;
+    left: -33px;
+    top: 34px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     background: var(--vacio);
-    border: 2px solid var(--texto-suave);
+    border: 1.5px solid var(--texto-tenue);
 }
 
+/* El trabajo actual: el punto brilla */
 .linea-tiempo > li:first-child::before {
-    background: var(--texto);
-    border-color: var(--texto);
+    background: var(--acento);
+    border-color: var(--acento);
+    box-shadow: 0 0 12px var(--acento);
 }
 
 .periodo {
     margin: 0;
+    padding-top: 28px;
     color: var(--texto-suave);
     font-variant-numeric: tabular-nums;
-    font-weight: 500;
+    font-size: 0.95rem;
 }
 
 .linea-tiempo h3 {
-    font-size: 1.35rem;
-    font-weight: 700;
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
 }
 
 .empresa {
     margin: 4px 0 8px;
-    font-weight: 600;
+    color: var(--acento);
 }
 
 .contexto {
     color: var(--texto-suave);
-    font-size: 0.95rem;
+    font-size: 0.93rem;
 }
 
 .linea-tiempo ul {
     margin: 12px 0 0;
     padding-left: 1.1rem;
     max-width: 72ch;
+    font-size: 0.98rem;
 }
 
 .linea-tiempo ul li {
     margin-bottom: 10px;
 }
 
+.linea-tiempo ul li:last-child {
+    margin-bottom: 0;
+}
+
+.linea-tiempo ul li::marker {
+    color: var(--texto-tenue);
+}
+
 /* ---------- OrbitCX ---------- */
 .caso {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    margin-bottom: 56px;
+    gap: 40px;
+    margin-bottom: 32px;
 }
 
 .caso h3 {
     margin-bottom: 10px;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
+    font-weight: 500;
 }
 
 .caso p {
@@ -497,54 +525,46 @@ img {
 
 .caso strong {
     color: var(--texto);
-    font-weight: 600;
+    font-weight: 500;
 }
 
-/* Cuatro planetas de tamaño distinto, en lugar de cuatro tarjetas iguales */
+/* Un panel por módulo, con un filo del color del módulo a la izquierda */
 .modulos {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 40px 48px;
-    margin: 0 0 48px;
+    gap: 14px;
+    margin: 0 0 32px;
     padding: 0;
     list-style: none;
 }
 
 .modulo {
-    display: grid;
-    grid-template-columns: 96px 1fr;
-    gap: 24px;
-    align-items: start;
+    box-shadow: inset 2px 0 0 var(--color), var(--brillo);
 }
 
-.modulo-planeta {
-    display: block;
-    width: var(--diametro);
-    aspect-ratio: 1;
-    margin: calc((96px - var(--diametro)) / 2);
-    border-radius: 50%;
-    background: radial-gradient(circle at 32% 30%, #ffffff55, var(--color) 45%, #00000066 120%);
-    box-shadow: 0 0 28px color-mix(in srgb, var(--color) 45%, transparent);
-}
-
-.modulo-nebula { --color: var(--nebula); --diametro: 72px; }
-.modulo-comet { --color: var(--comet); --diametro: 56px; }
-.modulo-mission { --color: var(--mission); --diametro: 88px; }
-.modulo-constellation { --color: var(--constellation); --diametro: 64px; }
+.modulo-nebula { --color: var(--nebula); }
+.modulo-comet { --color: var(--comet); }
+.modulo-mission { --color: var(--mission); }
+.modulo-constellation { --color: var(--constellation); }
 
 .modulo h3 {
-    font-size: 1.5rem;
-    color: var(--color);
+    font-size: 1.45rem;
+    letter-spacing: -0.025em;
 }
 
 .modulo-fase {
-    margin: 2px 0 10px;
-    color: var(--texto-suave);
-    font-weight: 500;
+    margin: 4px 0 12px;
+    color: var(--color);
+    font-size: 0.93rem;
 }
 
 .modulo p {
-    max-width: 38ch;
+    max-width: 44ch;
+}
+
+.modulo p:not(.modulo-fase):not(.modulo-links) {
+    color: var(--texto-suave);
+    font-size: 0.98rem;
 }
 
 .modulo-links {
@@ -554,7 +574,8 @@ img {
 }
 
 .modulo-links a {
-    font-weight: 600;
+    font-size: 0.95rem;
+    font-weight: 500;
     text-underline-offset: 4px;
     text-decoration-color: var(--color);
 }
@@ -562,41 +583,53 @@ img {
 .nota {
     max-width: 66ch;
     padding-left: 16px;
-    border-left: 3px solid var(--linea);
+    border-left: 2px solid var(--linea);
     color: var(--texto-suave);
+    font-size: 0.98rem;
 }
 
 .tambien {
-    margin-top: 56px;
-    padding-top: 32px;
-    border-top: 1px solid var(--linea);
+    margin-top: 40px;
 }
 
 .tambien h3 {
-    margin-bottom: 16px;
-    font-size: 1.25rem;
+    margin-bottom: 14px;
+    font-size: 1rem;
+    color: var(--texto-suave);
 }
 
 .tambien h4 {
     margin-bottom: 8px;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
 }
 
 .tambien p {
     max-width: 66ch;
+    margin: 0;
     color: var(--texto-suave);
+}
+
+/* ---------- Bitácora ---------- */
+.bitacora {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.bitacora .bloque-texto {
+    margin: 0;
 }
 
 /* ---------- Otros proyectos ---------- */
 .proyecto-otro {
-    max-width: 66ch;
-    padding-left: 20px;
-    border-left: 3px solid var(--linea);
+    max-width: 820px;
 }
 
 .proyecto-otro h3 {
     margin-bottom: 4px;
-    font-size: 1.25rem;
+    font-size: 1.45rem;
 }
 
 .proyecto-otro .proyecto-sub {
@@ -609,42 +642,48 @@ img {
     margin-bottom: 16px;
 }
 
-/* ---------- Certificaciones y contacto ---------- */
+/* ---------- Listas y contacto ---------- */
 .lista-simple {
-    margin: 0 0 32px;
+    margin: 0;
     padding-left: 1.1rem;
+    color: var(--texto-suave);
+    font-size: 0.98rem;
 }
 
 .lista-simple li {
     margin-bottom: 8px;
 }
 
-.subtitulo {
-    margin-bottom: 8px;
-    font-size: 1.15rem;
+.lista-simple li::marker {
+    color: var(--texto-tenue);
 }
 
 .contacto {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 28px;
-    margin: 24px 0 0;
+    gap: 12px 32px;
+    margin: 20px 0 0;
     padding: 0;
     list-style: none;
 }
 
 .contacto a {
-    font-family: var(--fuente-titulos);
     font-size: 1.3rem;
-    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-decoration-color: rgba(91, 157, 255, 0.5);
     text-underline-offset: 5px;
 }
 
+.contacto a:hover {
+    color: #DCE8FF;
+}
+
 .pie {
-    padding-block: 32px;
+    margin-top: 80px;
+    padding-block: 28px;
     border-top: 1px solid var(--linea);
-    color: var(--texto-suave);
-    font-size: 0.9rem;
+    color: var(--texto-tenue);
+    font-size: 0.88rem;
 }
 
 .pie p {
@@ -655,31 +694,53 @@ img {
 @media (max-width: 860px) {
     .inicio {
         grid-template-columns: 1fr;
-        gap: 40px;
-        padding-block: 48px 64px;
+        gap: 24px;
+        min-height: 0;
+        padding-top: 48px;
+    }
+
+    .inicio-texto {
+        padding-bottom: 0;
     }
 
     .escena {
-        width: min(100%, 380px);
+        width: min(100%, 340px);
     }
 
     .sobre-mi,
     .caso {
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: 28px;
     }
 
     .modulos {
         grid-template-columns: 1fr;
     }
 
+    .linea-tiempo {
+        padding-left: 20px;
+    }
+
     .linea-tiempo > li {
         grid-template-columns: 1fr;
-        gap: 6px;
+        gap: 0;
+    }
+
+    .linea-tiempo > li::before {
+        left: -25px;
+        top: 6px;
+    }
+
+    .periodo {
+        padding: 0 0 8px;
+    }
+
+    .panel {
+        padding: 22px 20px;
     }
 
     .seccion {
-        padding-block: 56px;
+        padding-top: 64px;
     }
 
     /* Menú desplegable */
@@ -696,8 +757,8 @@ img {
         flex-direction: column;
         gap: 0;
         padding: 8px 16px 16px;
-        background: var(--vacio);
-        border-bottom: 1px solid var(--linea);
+        background: rgba(4, 5, 11, 0.94);
+        border-bottom: 1px solid var(--borde);
     }
 
     .menu.abierto {
@@ -719,10 +780,6 @@ img {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
-    }
-
-    .anillo {
-        animation: none;
     }
 
     .boton {
